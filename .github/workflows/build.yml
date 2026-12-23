@@ -1,0 +1,25 @@
+name: Build GBA ROM
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Compile menjadi .gba
+        run: make
+
+      - name: Upload hasil ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-game-gba
+          path: game.gba
